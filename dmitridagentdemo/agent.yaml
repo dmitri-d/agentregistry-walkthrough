@@ -1,0 +1,18 @@
+apiVersion: ar.dev/v1alpha1
+kind: Agent
+metadata:
+  name: dmitridagentdemo
+spec:
+  description: Dice-rolling sample ADK-Python agent.
+  modelName: us.anthropic.claude-sonnet-4-6
+  modelProvider: bedrock
+  source:
+    image: us-docker.pkg.dev/developers-369321/agentregistry-enterprise-public-nonprod/dmitri-d/agentdemo:0.1.0
+    repository:
+      url: https://github.com/dmitri-d/agentregistry-walkthrough.git
+      subfolder: dmitridagentdemo
+  mcpServers:
+    - kind: MCPServer
+      name: dev.soloio.are/test-mcp-server
+    - kind: MCPServer
+      name: dev.soloio.are/dmitri-d-everything
